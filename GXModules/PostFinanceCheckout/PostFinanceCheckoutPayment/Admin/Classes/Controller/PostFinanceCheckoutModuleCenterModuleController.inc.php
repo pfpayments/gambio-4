@@ -4,7 +4,7 @@ if (file_exists(dirname(__DIR__) . '/../vendor/autoload.php')) {
 	require_once dirname(__DIR__) . '/../vendor/autoload.php';
 }
 
-use GXModules\PostFinanceCheckoutPayment\Library\Core\{Api\WebHooks\Service\WebhooksService, Service\PaymentService};
+use GXModules\PostFinanceCheckoutPayment\Library\Core\{Api\WebHooks\Service\WebhooksService, Service\PaymentService, Settings\Options\GdprMode};
 
 /**
  * Class PostFinanceCheckoutModuleCenterModuleController
@@ -40,12 +40,23 @@ class PostFinanceCheckoutModuleCenterModuleController extends AbstractModuleCent
 				'name' => $this->languageTextManager->get_text('integration.iframe', 'postfinancecheckout')
 			],
 		];
+		$gdprModes = [
+			[
+				'id' => GdprMode::DISABLED,
+				'name' => $this->languageTextManager->get_text('gdpr_mode.disabled', 'postfinancecheckout'),
+			],
+			[
+				'id' => GdprMode::ENABLED,
+				'name' => $this->languageTextManager->get_text('gdpr_mode.enabled', 'postfinancecheckout'),
+			],
+		];
 
 		$data = MainFactory::create('KeyValueCollection',
 			[
 				'pageToken' => $_SESSION['coo_page_token']->generate_token(),
 				'configuration' => $this->configuration->get_all(),
 				'integrations' => $integrations,
+				'gdpr_modes' => $gdprModes,
 				'translate_section' => 'postfinancecheckout',
 				'action_save_configuration' => xtc_href_link('admin.php', 'do=PostFinanceCheckoutModuleCenterModule/SaveConfiguration'),
 			]);

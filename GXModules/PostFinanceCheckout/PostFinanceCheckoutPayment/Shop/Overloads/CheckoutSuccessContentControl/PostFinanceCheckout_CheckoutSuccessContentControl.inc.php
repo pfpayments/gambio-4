@@ -18,7 +18,7 @@ class PostFinanceCheckout_CheckoutSuccessContentControl extends PostFinanceCheck
 			$this->reset();
 		}
 
-		if ($_SESSION['order_id'] !== null && $_SESSION['email_sent_' . $_SESSION['order_id']] !== true) {
+		if (($_SESSION['order_id'] ?? null) !== null && ($_SESSION['email_sent_' . $_SESSION['order_id']] ?? false) !== true) {
 		    $this->sendEmail();
 		}
 
